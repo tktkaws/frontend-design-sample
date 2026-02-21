@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Takayuki Takahashi — Frontend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #000000;
+  --bg-primary: #1C1C1E;
+  --bg-secondary: #2C2C2E;
+  --bg-tertiary: #3A3A3C;
+  --bg-elevated: rgba(44, 44, 46, 0.72);
+  --glass: rgba(30, 30, 32, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-light: rgba(255, 255, 255, 0.05);
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-tertiary: rgba(255, 255, 255, 0.3);
+  --accent: #FC3C44;
+  --accent-soft: rgba(252, 60, 68, 0.15);
+  --accent-gradient: linear-gradient(135deg, #FC3C44 0%, #FF6B6B 50%, #FA2D48 100%);
+  --pink: #FF375F;
+  --blue: #0A84FF;
+  --green: #30D158;
+  --orange: #FF9F0A;
+  --purple: #BF5AF2;
+  --teal: #64D2FF;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Noto Sans JP', 'Outfit', sans-serif;
+  --nav-height: 52px;
+  --player-height: 68px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 0; }
+
+/* ─── ANIMATED GRADIENT MESH BG ─── */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mesh-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.3;
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+.mesh-orb:nth-child(1) {
+  width: 600px; height: 600px;
+  background: var(--accent);
+  top: -20%; left: -10%;
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+
+.mesh-orb:nth-child(2) {
+  width: 500px; height: 500px;
+  background: var(--purple);
+  top: 40%; right: -15%;
+  animation-delay: -5s;
+  animation-duration: 22s;
+}
+
+.mesh-orb:nth-child(3) {
+  width: 400px; height: 400px;
+  background: var(--blue);
+  bottom: -10%; left: 30%;
+  animation-delay: -10s;
+  animation-duration: 28s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(60px, -40px) scale(1.1); }
+  50% { transform: translate(-30px, 50px) scale(0.95); }
+  75% { transform: translate(40px, 20px) scale(1.05); }
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+
+.nav.scrolled {
+  background: var(--glass);
+  backdrop-filter: saturate(180%) blur(40px);
+  -webkit-backdrop-filter: saturate(180%) blur(40px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nav-inner {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.nav-logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.nav-tab {
+  padding: 6px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.25s;
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.nav-tab:hover { color: var(--text-primary); }
+
+.nav-tab.active {
+  background: rgba(255,255,255,0.12);
+  color: var(--text-primary);
+}
+
+.nav-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.nav-avatar:hover { transform: scale(1.1); }
+
+/* ─── MAIN CONTAINER ─── */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(var(--nav-height) + 16px) 24px calc(var(--player-height) + 32px);
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 48px;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.85) 100%),
+    linear-gradient(135deg, #FC3C44 0%, #C22A6A 25%, #6B2FA0 50%, #2D46B9 75%, #0A84FF 100%);
+  background-size: 100% 100%, 300% 300%;
+  animation: heroShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroShift {
+  0% { background-position: 0 0, 0% 0%; }
+  50% { background-position: 0 0, 100% 50%; }
+  100% { background-position: 0 0, 50% 100%; }
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    radial-gradient(circle at 20% 50%, white 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, white 1px, transparent 1px),
+    radial-gradient(circle at 50% 80%, white 0.5px, transparent 0.5px);
+  background-size: 60px 60px, 80px 80px, 40px 40px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 48px;
+  display: flex;
+  align-items: flex-end;
+  gap: 32px;
+  width: 100%;
+}
+
+.hero-avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+}
+
+.hero-avatar-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #FC3C44 0%, #2D46B9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 900;
+  color: white;
+}
+
+.hero-avatar-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.7);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #FFFFFF 40%, rgba(255,255,255,0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-role {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: -0.01em;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.55);
+  max-width: 500px;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover { transform: scale(1.04); filter: brightness(1.1); }
+.btn-primary svg { width: 18px; height: 18px; fill: currentColor; }
+
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 10px 24px;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.btn-glass:hover { transform: scale(1.04); background: rgba(255,255,255,0.18); }
+.btn-glass svg { width: 18px; height: 18px; fill: currentColor; }
+
+.hero-meta {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+}
+
+.hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ─── SECTION ─── */
+.section {
+  margin-bottom: 56px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.section-see-all {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  font-family: var(--font-display);
+  transition: opacity 0.2s;
+}
+
+.section-see-all:hover { opacity: 0.7; }
+
+/* ─── QUICK LINKS (Listen Now top row) ─── */
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 56px;
+}
+
+.quick-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 2.4 / 1;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 14px;
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.25s;
+  text-decoration: none;
+  color: white;
+}
+
+.quick-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.quick-card-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.quick-card-icon {
+  position: relative;
+  z-index: 1;
+  font-size: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quick-card-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ─── SKILL CARDS (Browse-style) ─── */
+.skills-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.skill-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 1.1 / 1;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.skill-card:hover { transform: scale(1.04); }
+
+.skill-card-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.skill-card-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+
+.skill-card-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.skill-card-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 2px;
+}
+
+.skill-card-emoji {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 36px;
+  opacity: 0.7;
+  transform: rotate(12deg);
+  transition: transform 0.3s;
+}
+
+.skill-card:hover .skill-card-emoji {
+  transform: rotate(0deg) scale(1.15);
+}
+
+/* ─── PROJECT CARDS (Album-style) ─── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-decoration: none;
+  color: inherit;
+}
+
+.project-card:hover { transform: scale(1.03); }
+
+.project-card-art {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+.project-card-art .art-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.project-card-art .art-emoji {
+  font-size: 48px;
+}
+
+.project-card-art .art-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.project-card-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-card:hover .project-card-play { opacity: 1; }
+
+.project-card-play-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+.project-card:hover .project-card-play-icon { transform: scale(1.08); }
+.project-card-play-icon svg { width: 22px; height: 22px; fill: var(--bg); margin-left: 2px; }
+
+.project-card-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+
+.project-card-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── EXPERIENCE (Apple Music List style) ─── */
+.exp-list {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+}
+
+.exp-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 88px;
+  right: 20px;
+  height: 0.5px;
+  background: rgba(255,255,255,0.08);
+}
+
+.exp-item:hover { background: rgba(255,255,255,0.04); }
+
+.exp-item:active { background: rgba(255,255,255,0.07); }
+
+.exp-num {
+  width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exp-num-art {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: white;
+}
+
+.exp-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.exp-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.exp-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exp-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.exp-period {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.exp-tech {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.exp-playing {
+  display: none;
+}
+
+.exp-item.playing .exp-num-text { display: none; }
+.exp-item.playing .exp-playing { display: flex; }
+
+/* ─── EQUALIZER ─── */
+.eq-apple {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+
+.eq-apple-bar {
+  width: 3px;
+  border-radius: 1.5px;
+  background: var(--accent);
+}
+
+.eq-apple-bar:nth-child(1) { animation: eqApple 0.8s ease-in-out infinite; height: 8px; }
+.eq-apple-bar:nth-child(2) { animation: eqApple 0.8s ease-in-out 0.15s infinite; height: 14px; }
+.eq-apple-bar:nth-child(3) { animation: eqApple 0.8s ease-in-out 0.3s infinite; height: 6px; }
+.eq-apple-bar:nth-child(4) { animation: eqApple 0.8s ease-in-out 0.45s infinite; height: 11px; }
+
+@keyframes eqApple {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+
+/* ─── CONTACT ─── */
+.contact-banner {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  padding: 64px 48px;
+  text-align: center;
+}
+
+.contact-banner-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1C1C1E 0%, #2C2C2E 100%);
+}
+
+.contact-banner-glow {
+  position: absolute;
+  top: -60%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(252,60,68,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #FFFFFF, rgba(255,255,255,0.75));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-grid {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-display);
+  text-decoration: none;
+  transition: transform 0.15s, background 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.contact-btn:hover { transform: scale(1.04); }
+
+.contact-btn.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.contact-btn.primary:hover { filter: brightness(1.1); }
+
+.contact-btn.glass {
+  background: rgba(255,255,255,0.08);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.contact-btn.glass:hover { background: rgba(255,255,255,0.14); }
+
+.contact-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* ─── FLOATING PLAYER ─── */
+.player {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 720px;
+  height: var(--player-height);
+  background: var(--glass);
+  backdrop-filter: saturate(180%) blur(40px);
+  -webkit-backdrop-filter: saturate(180%) blur(40px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 8px;
+  gap: 12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255,255,255,0.05);
+}
+
+.player-art {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.player-art-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.player-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-artist {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.player-btn:hover { background: rgba(255,255,255,0.08); }
+.player-btn:active { transform: scale(0.92); }
+.player-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+.player-btn.play-pause-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.player-btn.play-pause-btn svg { width: 22px; height: 22px; }
+
+.player-progress {
+  position: absolute;
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.player-progress-fill {
+  height: 100%;
+  width: 35%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.1s;
+}
+
+.player-progress:hover .player-progress-fill {
+  height: 5px;
+  margin-top: -1px;
+}
+
+.player-time {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  min-width: 30px;
+  text-align: center;
+  font-family: var(--font-display);
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-in {
+  opacity: 0;
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.d1 { animation-delay: 0.08s; }
+.d2 { animation-delay: 0.16s; }
+.d3 { animation-delay: 0.24s; }
+.d4 { animation-delay: 0.32s; }
+.d5 { animation-delay: 0.40s; }
+.d6 { animation-delay: 0.48s; }
+
+.scroll-in {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .hero { min-height: auto; }
+  .hero-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 32px 24px;
+  }
+  .hero-avatar { width: 140px; height: 140px; }
+  .hero-avatar-inner { font-size: 48px; }
+  .hero-info { align-items: center; }
+  .hero-name { font-size: 36px; }
+  .hero-role { font-size: 17px; }
+  .hero-desc { text-align: center; }
+  .hero-actions { justify-content: center; }
+  .hero-meta { justify-content: center; flex-wrap: wrap; }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-scroll { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .projects-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  .nav-tabs { display: none; }
+  .exp-item { grid-template-columns: 48px 1fr auto; gap: 12px; padding: 12px 16px; }
+  .exp-num-art { width: 36px; height: 36px; font-size: 13px; }
+  .exp-item:not(:last-child)::after { left: 76px; right: 16px; }
+  .contact-banner { padding: 40px 24px; }
+  .contact-title { font-size: 28px; }
+  .player { bottom: 8px; width: calc(100% - 16px); }
+}
+
+@media (max-width: 480px) {
+  .container { padding-left: 16px; padding-right: 16px; }
+  .quick-grid { grid-template-columns: 1fr; }
+  .hero-avatar { width: 110px; height: 110px; }
+  .hero-avatar-inner { font-size: 36px; }
+  .hero-name { font-size: 30px; }
+  .section-title { font-size: 22px; }
+  .exp-meta { display: none; }
+  .exp-item { grid-template-columns: 40px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─── ANIMATED MESH BG ─── -->
+<div class="mesh-bg" aria-hidden="true">
+  <div class="mesh-orb"></div>
+  <div class="mesh-orb"></div>
+  <div class="mesh-orb"></div>
+</div>
+
+<!-- ─── NAVIGATION ─── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none">
+        <rect width="24" height="24" rx="6" fill="url(#logoGrad)"/>
+        <path d="M17.5 12.8c-.2-.1-2.9-1.7-5.7-.5-1.8.8-3 2.5-3.3 2.9-.1.1 0 .3.1.3 1.5.4 3.7.2 5.2-.9 1.6-1.1 2.6-1.4 3.2-1.2.2.1.3.1.4-.1.2-.2.3-.4.1-.5zm-5.3-3.4c1.3-.6 2.5-.5 3.6-.2.2.1.3 0 .4-.1.1-.2.2-.4 0-.5-.2-.2-3.2-1.6-6 .4-1 .7-1.6 1.5-1.9 1.9-.1.2 0 .3.1.3 1.1.2 2.6-.2 3.8-1.8zm-.3-3c1.7-.7 3.5-.5 4.8-.1.2.1.4 0 .4-.2s.1-.4-.1-.5c-2.3-1.2-6.1-.9-8.1 1C8.4 7.2 8 7.9 7.8 8.3c-.1.2 0 .3.2.3 1.4.1 3-.4 3.9-2.2z" fill="white"/>
+        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#FC3C44"/><stop offset="1" stop-color="#D42F5A"/></linearGradient></defs>
+      </svg>
+      <span class="nav-logo-text">Portfolio</span>
+    </a>
+    <div class="nav-tabs">
+      <a href="#home" class="nav-tab active" data-tab="home">今すぐ聴く</a>
+      <a href="#skills" class="nav-tab" data-tab="skills">見つける</a>
+      <a href="#projects" class="nav-tab" data-tab="projects">ライブラリ</a>
+      <a href="#contact" class="nav-tab" data-tab="contact">連絡</a>
+    </div>
+    <div class="nav-avatar">T</div>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero anim-in" id="home">
+    <div class="hero-gradient"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-avatar anim-in d1">
+        <div class="hero-avatar-inner">T</div>
+        <div class="hero-avatar-shine"></div>
+      </div>
+      <div class="hero-info">
+        <span class="hero-eyebrow anim-in d1">Frontend Engineer</span>
+        <h1 class="hero-name anim-in d2">Takayuki<br>Takahashi</h1>
+        <p class="hero-role anim-in d3">フロントエンドエンジニア</p>
+        <p class="hero-desc anim-in d4">
+          UIの細部にこだわり、パフォーマンスと美しさを両立させるエンジニア。
+          React / Next.js / TypeScript を軸に、ユーザー体験を最優先にしたプロダクト開発を行います。
+        </p>
+        <div class="hero-actions anim-in d5">
+          <button class="btn-primary" onclick="scrollTo('#projects')">
+            <svg viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"/></svg>
+            プロジェクトを見る
+          </button>
+          <button class="btn-glass" onclick="scrollTo('#contact')">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            お問い合わせ
+          </button>
+        </div>
+        <div class="hero-meta anim-in d6">
+          <span>📍 Tokyo, Japan</span>
+          <span>💼 5+ years</span>
+          <span>🚀 12 projects</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <div class="quick-grid anim-in d5">
+    <a href="#skills" class="quick-card">
+      <div class="quick-card-bg" style="background: linear-gradient(135deg, #FC3C44, #C22A6A);"></div>
+      <div class="quick-card-icon">⚡</div>
+      <span class="quick-card-label">スキルセット</span>
+    </a>
+    <a href="#projects" class="quick-card">
+      <div class="quick-card-bg" style="background: linear-gradient(135deg, #0A84FF, #2D46B9);"></div>
+      <div class="quick-card-icon">🚀</div>
+      <span class="quick-card-label">プロジェクト</span>
+    </a>
+    <a href="#experience" class="quick-card">
+      <div class="quick-card-bg" style="background: linear-gradient(135deg, #30D158, #0A7A3A);"></div>
+      <div class="quick-card-icon">📋</div>
+      <span class="quick-card-label">経歴</span>
+    </a>
+    <a href="#contact" class="quick-card">
+      <div class="quick-card-bg" style="background: linear-gradient(135deg, #BF5AF2, #6B2FA0);"></div>
+      <div class="quick-card-icon">✉️</div>
+      <span class="quick-card-label">コンタクト</span>
+    </a>
+  </div>
+
+  <!-- SKILLS -->
+  <section class="section scroll-in" id="skills">
+    <div class="section-header">
+      <h2 class="section-title">見つける — スキル</h2>
+      <a href="#" class="section-see-all">すべて表示</a>
+    </div>
+    <div class="skills-scroll">
+      <div class="skill-card">
+        <div class="skill-card-bg" style="background: linear-gradient(160deg, #FC3C44 0%, #A02040 100%);"></div>
+        <div class="skill-card-content">
+          <div class="skill-card-name">React /<br>Next.js</div>
+          <div class="skill-card-sub">Framework</div>
+        </div>
+        <div class="skill-card-emoji">⚛️</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-bg" style="background: linear-gradient(160deg, #0A84FF 0%, #1A3A80 100%);"></div>
+        <div class="skill-card-content">
+          <div class="skill-card-name">Type<br>Script</div>
+          <div class="skill-card-sub">Language</div>
+        </div>
+        <div class="skill-card-emoji">🔷</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-bg" style="background: linear-gradient(160deg, #30D158 0%, #0A5C2A 100%);"></div>
+        <div class="skill-card-content">
+          <div class="skill-card-name">Vue.js /<br>Nuxt</div>
+          <div class="skill-card-sub">Framework</div>
+        </div>
+        <div class="skill-card-emoji">💚</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-bg" style="background: linear-gradient(160deg, #BF5AF2 0%, #5A2A80 100%);"></div>
+        <div class="skill-card-content">
+          <div class="skill-card-name">CSS /<br>Animation</div>
+          <div class="skill-card-sub">Styling</div>
+        </div>
+        <div class="skill-card-emoji">🎨</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-bg" style="background: linear-gradient(160deg, #FF9F0A 0%, #8A5500 100%);"></div>
+        <div class="skill-card-content">
+          <div class="skill-card-name">Testing /<br>CI/CD</div>
+          <div class="skill-card-sub">Quality</div>
+        </div>
+        <div class="skill-card-emoji">🧪</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-bg" style="background: linear-gradient(160deg, #64D2FF 0%, #1A5A80 100%);"></div>
+        <div class="skill-card-content">
+          <div class="skill-card-name">Design<br>Systems</div>
+          <div class="skill-card-sub">Architecture</div>
+        </div>
+        <div class="skill-card-emoji">📐</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section scroll-in" id="projects">
+    <div class="section-header">
+      <h2 class="section-title">ライブラリ — プロジェクト</h2>
+      <a href="#" class="section-see-all">すべて表示</a>
+    </div>
+    <div class="projects-grid">
+      <a class="project-card" href="#">
+        <div class="project-card-art">
+          <div class="art-inner" style="background: linear-gradient(145deg, #FC3C44 0%, #2D46B9 100%);">
+            <span class="art-emoji">🎵</span>
+            <span class="art-label">Music App</span>
+          </div>
+          <div class="project-card-play">
+            <div class="project-card-play-icon">
+              <svg viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="project-card-title">Music Streaming App</div>
+        <div class="project-card-sub">React + Web Audio API を使ったリアルタイム音楽ストリーミングアプリ</div>
+      </a>
+      <a class="project-card" href="#">
+        <div class="project-card-art">
+          <div class="art-inner" style="background: linear-gradient(145deg, #0A84FF 0%, #30D158 100%);">
+            <span class="art-emoji">📊</span>
+            <span class="art-label">Dashboard</span>
+          </div>
+          <div class="project-card-play">
+            <div class="project-card-play-icon">
+              <svg viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="project-card-title">Analytics Dashboard</div>
+        <div class="project-card-sub">Next.js + D3.js によるリアルタイムデータ可視化ダッシュボード</div>
+      </a>
+      <a class="project-card" href="#">
+        <div class="project-card-art">
+          <div class="art-inner" style="background: linear-gradient(145deg, #FF9F0A 0%, #FC3C44 100%);">
+            <span class="art-emoji">🛒</span>
+            <span class="art-label">E-Commerce</span>
+          </div>
+          <div class="project-card-play">
+            <div class="project-card-play-icon">
+              <svg viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="project-card-title">E-Commerce Platform</div>
+        <div class="project-card-sub">Vue.js + Stripe を統合したフルスタックECプラットフォーム</div>
+      </a>
+      <a class="project-card" href="#">
+        <div class="project-card-art">
+          <div class="art-inner" style="background: linear-gradient(145deg, #BF5AF2 0%, #0A84FF 100%);">
+            <span class="art-emoji">📱</span>
+            <span class="art-label">Mobile</span>
+          </div>
+          <div class="project-card-play">
+            <div class="project-card-play-icon">
+              <svg viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="project-card-title">Health Tracker PWA</div>
+        <div class="project-card-sub">React Native + Firebase を使ったヘルスケアPWAアプリ</div>
+      </a>
+      <a class="project-card" href="#">
+        <div class="project-card-art">
+          <div class="art-inner" style="background: linear-gradient(145deg, #64D2FF 0%, #BF5AF2 100%);">
+            <span class="art-emoji">🎨</span>
+            <span class="art-label">Design System</span>
+          </div>
+          <div class="project-card-play">
+            <div class="project-card-play-icon">
+              <svg viewBox="0 0 16 16"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="project-card-title">Component Library</div>
+        <div class="project-card-sub">Storybook + Tailwind CSS によるデザインシステム構築</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section scroll-in" id="experience">
+    <div class="section-header">
+      <h2 class="section-title">キャリア</h2>
+    </div>
+    <div class="exp-list">
+      <div class="exp-item playing" data-idx="1">
+        <div class="exp-num">
+          <div class="exp-num-art" style="background: linear-gradient(135deg, #FC3C44, #A02040);">
+            <span class="exp-num-text">1</span>
+            <div class="exp-playing eq-apple">
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-info">
+          <span class="exp-title">Senior Frontend Engineer</span>
+          <span class="exp-subtitle">Tech Corp Inc. — テックリード / アーキテクチャ設計</span>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-period">2023 — 現在</span>
+          <span class="exp-tech">React / Next.js</span>
+        </div>
+      </div>
+      <div class="exp-item" data-idx="2">
+        <div class="exp-num">
+          <div class="exp-num-art" style="background: linear-gradient(135deg, #0A84FF, #1A3A80);">
+            <span class="exp-num-text">2</span>
+            <div class="exp-playing eq-apple">
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-info">
+          <span class="exp-title">Frontend Engineer</span>
+          <span class="exp-subtitle">StartUp Labs — SPA開発 / パフォーマンス改善</span>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-period">2021 — 2023</span>
+          <span class="exp-tech">Vue.js / Nuxt</span>
+        </div>
+      </div>
+      <div class="exp-item" data-idx="3">
+        <div class="exp-num">
+          <div class="exp-num-art" style="background: linear-gradient(135deg, #30D158, #0A5C2A);">
+            <span class="exp-num-text">3</span>
+            <div class="exp-playing eq-apple">
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-info">
+          <span class="exp-title">Web Developer</span>
+          <span class="exp-subtitle">Digital Agency — フルスタック開発 / UI実装</span>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-period">2019 — 2021</span>
+          <span class="exp-tech">React / Node.js</span>
+        </div>
+      </div>
+      <div class="exp-item" data-idx="4">
+        <div class="exp-num">
+          <div class="exp-num-art" style="background: linear-gradient(135deg, #FF9F0A, #8A5500);">
+            <span class="exp-num-text">4</span>
+            <div class="exp-playing eq-apple">
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+              <div class="eq-apple-bar"></div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-info">
+          <span class="exp-title">Junior Developer</span>
+          <span class="exp-subtitle">Web Production Co. — Webサイト制作 / jQuery / WordPress</span>
+        </div>
+        <div class="exp-meta">
+          <span class="exp-period">2018 — 2019</span>
+          <span class="exp-tech">HTML/CSS/JS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section scroll-in" id="contact">
+    <div class="contact-banner">
+      <div class="contact-banner-bg"></div>
+      <div class="contact-banner-glow"></div>
+      <div class="contact-inner">
+        <h2 class="contact-title">Let's Connect</h2>
+        <p class="contact-subtitle">新しいプロジェクトやコラボレーションのご相談、お気軽にどうぞ。</p>
+        <div class="contact-grid">
+          <a href="mailto:hello@example.com" class="contact-btn primary">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            メール
+          </a>
+          <a href="#" class="contact-btn glass">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.11.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="#" class="contact-btn glass">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="#" class="contact-btn glass">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ─── FLOATING PLAYER ─── -->
+<div class="player">
+  <div class="player-art">
+    <div class="player-art-inner">
+      <div class="eq-apple" style="transform: scale(0.8);">
+        <div class="eq-apple-bar"></div>
+        <div class="eq-apple-bar"></div>
+        <div class="eq-apple-bar"></div>
+        <div class="eq-apple-bar"></div>
+      </div>
+    </div>
+  </div>
+  <div class="player-info">
+    <span class="player-title">Portfolio — Takayuki Takahashi</span>
+    <span class="player-artist">Frontend Engineer</span>
+  </div>
+  <span class="player-time">1:23</span>
+  <div class="player-controls">
+    <button class="player-btn" title="前へ">
+      <svg viewBox="0 0 16 16"><path d="M3.3 1a.7.7 0 01.7.7v5.15l9.95-5.744a.7.7 0 011.05.606v12.575a.7.7 0 01-1.05.607L4 9.15v5.15a.7.7 0 01-1.4 0V1.7a.7.7 0 01.7-.7z"/></svg>
+    </button>
+    <button class="player-btn play-pause-btn" id="playerPlayBtn" title="再生/停止">
+      <svg viewBox="0 0 16 16" class="pp-play"><path d="M3 1.713a.7.7 0 011.05-.607l10.89 6.288a.7.7 0 010 1.212L4.05 14.894A.7.7 0 013 14.288V1.713z"/></svg>
+      <svg viewBox="0 0 16 16" class="pp-pause" style="display:none"><path d="M2.7 1a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7H2.7zm8 0a.7.7 0 00-.7.7v12.6a.7.7 0 00.7.7h2.6a.7.7 0 00.7-.7V1.7a.7.7 0 00-.7-.7h-2.6z"/></svg>
+    </button>
+    <button class="player-btn" title="次へ">
+      <svg viewBox="0 0 16 16"><path d="M12.7 1a.7.7 0 00-.7.7v5.15L2.05 1.107A.7.7 0 001 1.712v12.575a.7.7 0 001.05.607L12 9.15v5.15a.7.7 0 001.4 0V1.7a.7.7 0 00-.7-.7z"/></svg>
+    </button>
+  </div>
+  <span class="player-time">3:45</span>
+  <div class="player-progress" id="playerProgress">
+    <div class="player-progress-fill" id="playerProgressFill"></div>
+  </div>
+</div>
+
+<script>
+// ─── SMOOTH SCROLL ───
+function scrollTo(selector) {
+  const el = document.querySelector(selector);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─── NAV SCROLL EFFECT ───
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// ─── NAV TABS ───
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.getAttribute('href');
+    scrollTo(target);
+  });
+});
+
+// ─── SCROLL REVEAL ───
+const scrollEls = document.querySelectorAll('.scroll-in');
+const scrollObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+scrollEls.forEach(el => scrollObserver.observe(el));
+
+// ─── EXPERIENCE CLICK ───
+document.querySelectorAll('.exp-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.exp-item').forEach(i => i.classList.remove('playing'));
+    item.classList.add('playing');
+    // Update player info
+    const title = item.querySelector('.exp-title').textContent;
+    const sub = item.querySelector('.exp-subtitle').textContent;
+    document.querySelector('.player-title').textContent = title;
+    document.querySelector('.player-artist').textContent = sub;
+  });
+});
+
+// ─── PLAY/PAUSE ───
+const playerPlayBtn = document.getElementById('playerPlayBtn');
+let isPlaying = false;
+
+playerPlayBtn.addEventListener('click', () => {
+  isPlaying = !isPlaying;
+  playerPlayBtn.querySelector('.pp-play').style.display = isPlaying ? 'none' : 'block';
+  playerPlayBtn.querySelector('.pp-pause').style.display = isPlaying ? 'block' : 'none';
+
+  document.querySelectorAll('.eq-apple-bar').forEach(bar => {
+    bar.style.animationPlayState = isPlaying ? 'running' : 'paused';
+  });
+});
+
+// Start playing
+playerPlayBtn.click();
+
+// ─── PROGRESS BAR ───
+const playerProgress = document.getElementById('playerProgress');
+const playerProgressFill = document.getElementById('playerProgressFill');
+
+playerProgress.addEventListener('click', (e) => {
+  const rect = playerProgress.getBoundingClientRect();
+  const pct = ((e.clientX - rect.left) / rect.width) * 100;
+  playerProgressFill.style.width = pct + '%';
+});
+
+// ─── QUICK CARD SMOOTH SCROLL ───
+document.querySelectorAll('.quick-card').forEach(card => {
+  card.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = card.getAttribute('href');
+    scrollTo(target);
+  });
+});
+
+// ─── SIDEBAR LINKS ───
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    if (link.classList.contains('nav-tab') || link.classList.contains('quick-card')) return;
+    e.preventDefault();
+    scrollTo(link.getAttribute('href'));
+  });
+});
+
+// ─── ACTIVE TAB ON SCROLL ───
+const sections = ['home', 'skills', 'projects', 'contact'];
+const tabObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === id);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+sections.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) tabObserver.observe(el);
+});
+</script>
+</body>
+</html>
